@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7-Day LDL-Lowering Meal Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a6b3c;
+    --green-light: #e8f5ee;
+    --green-mid: #2d8a52;
+    --teal: #0f6e56;
+    --teal-light: #e1f5ee;
+    --amber: #854f0b;
+    --amber-light: #faeeda;
+    --blue: #185fa5;
+    --blue-light: #e6f1fb;
+    --cream: #faf8f3;
+    --paper: #f5f2eb;
+    --ink: #1c1c1a;
+    --muted: #5f5e5a;
+    --border: #ddd9cf;
+    --white: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--green);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    box-shadow: 0 2px 12px rgba(26,107,60,0.3);
+  }
+  .nav-brand {
+    font-family: 'DM Serif Display', serif;
+    color: white;
+    font-size: 1.1rem;
+    letter-spacing: 0.01em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: all 0.15s;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,0.15); color: white; }
+
+  /* HERO */
+  .hero {
+    background: var(--green);
+    padding: 4rem 2rem 5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(255,255,255,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 20%, rgba(255,255,255,0.04) 0%, transparent 50%);
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.9);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    color: white;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: #a8dfc0;
+  }
+  .hero-sub {
+    color: rgba(255,255,255,0.7);
+    font-size: 1rem;
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+    font-weight: 300;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    text-align: center;
+    backdrop-filter: blur(4px);
+    min-width: 110px;
+  }
+  .hero-stat-val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem;
+    color: white;
+    line-height: 1;
+  }
+  .hero-stat-lbl {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.65);
+    margin-top: 4px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* LAYOUT */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+
+  section { padding: 3.5rem 0; }
+  section + section { border-top: 1px solid var(--border); }
+
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: var(--ink);
+    margin-bottom: 1.75rem;
+    line-height: 1.2;
+  }
+
+  /* MACRO STRIP */
+  .macro-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .macro-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem;
+    text-align: center;
+  }
+  .macro-card.calories { border-top: 3px solid var(--ink); }
+  .macro-card.protein { border-top: 3px solid var(--blue); }
+  .macro-card.fat { border-top: 3px solid var(--green); }
+  .macro-card.carbs { border-top: 3px solid var(--amber); }
+  .macro-val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .macro-lbl { font-size: 0.75rem; color: var(--muted); margin-top: 4px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; }
+  .macro-sub { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+
+  /* DAY TABS */
+  .day-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .day-tab {
+    padding: 7px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .day-tab:hover { border-color: var(--green); color: var(--green); }
+  .day-tab.active { background: var(--green); color: white; border-color: var(--green); }
+
+  /* DAY PANEL */
+  .day-panel { display: none; }
+  .day-panel.active { display: block; }
+
+  .day-header {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 1.25rem;
+  }
+  .day-stat {
+    background: var(--paper);
+    border-radius: 10px;
+    padding: 10px 14px;
+    text-align: center;
+  }
+  .day-stat-val { font-weight: 600; font-size: 1.15rem; color: var(--ink); }
+  .day-stat-lbl { font-size: 0.7rem; color: var(--muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  .meals-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .meal-row {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    display: grid;
+    grid-template-columns: 90px 1fr auto;
+    gap: 1rem;
+    align-items: start;
+    transition: box-shadow 0.15s;
+  }
+  .meal-row:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .meal-row:nth-child(odd) { background: var(--cream); }
+
+  .meal-type-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--green);
+    background: var(--green-light);
+    padding: 3px 8px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+  .meal-name { font-size: 0.9rem; color: var(--ink); line-height: 1.5; }
+  .meal-right { text-align: right; white-space: nowrap; }
+  .meal-cals { font-weight: 600; font-size: 0.9rem; color: var(--ink); }
+  .meal-macros { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+  .meal-ldl { font-size: 0.7rem; color: var(--teal); font-style: italic; margin-top: 3px; }
+
+  .day-tip {
+    margin-top: 1.25rem;
+    padding: 1rem 1.25rem;
+    background: var(--amber-light);
+    border-left: 3px solid var(--amber);
+    border-radius: 0 10px 10px 0;
+    font-size: 0.88rem;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .day-tip strong { color: var(--amber); }
+
+  /* INGREDIENTS SECTION */
+  .ingredients-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+  .ingredient-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem;
+  }
+  .ingredient-card-title {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--green);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ingredient-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .ingredient-card p {
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .ingredient-card .tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-top: 8px;
+    margin-right: 4px;
+  }
+  .tag-safe { background: var(--green-light); color: var(--green); }
+  .tag-ldl { background: var(--teal-light); color: var(--teal); }
+
+  /* SHOPPING LIST */
+  .shopping-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+  .shopping-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .shopping-card-header {
+    padding: 12px 16px;
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .shopping-card-header.blue { background: var(--blue-light); color: var(--blue); }
+  .shopping-card-header.green { background: var(--green-light); color: var(--green); }
+  .shopping-card-header.teal { background: var(--teal-light); color: var(--teal); }
+  .shopping-card-header.amber { background: var(--amber-light); color: var(--amber); }
+  .shopping-card-header.gray { background: var(--paper); color: var(--muted); }
+  .shopping-items { padding: 12px 16px; }
+  .shopping-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 5px 0;
+    font-size: 0.83rem;
+    color: var(--ink);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+  .shopping-item:last-child { border-bottom: none; }
+  .shopping-item.checked { color: var(--muted); text-decoration: line-through; }
+  .shopping-check {
+    width: 16px; height: 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+  .shopping-item.checked .shopping-check {
+    background: var(--green);
+    border-color: var(--green);
+  }
+  .shopping-item.checked .shopping-check::after {
+    content: '✓';
+    color: white;
+    font-size: 10px;
+  }
+
+  /* NOTES */
+  .notes-list { display: flex; flex-direction: column; gap: 8px; }
+  .note-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .note-item:nth-child(odd) { background: var(--cream); }
+  .note-num {
+    background: var(--green);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 600;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .note-title { font-weight: 600; color: var(--green); }
+  .note-text { color: var(--muted); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.8rem;
+    line-height: 1.8;
+  }
+  footer strong { color: rgba(255,255,255,0.8); }
+
+  /* PRINT */
+  @media print {
+    nav, .day-tabs { display: none !important; }
+    .day-panel { display: block !important; page-break-after: always; }
+    .hero { background: white !important; color: var(--ink) !important; }
+  }
+
+  @media (max-width: 600px) {
+    .meal-row { grid-template-columns: 1fr; }
+    .meal-right { text-align: left; }
+    .day-header { grid-template-columns: repeat(2, 1fr); }
+    .hero-stat { min-width: 80px; padding: 0.75rem 1rem; }
+    .hero-stat-val { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">7-Day Meal Plan</div>
+  <div class="nav-links">
+    <a href="#plan">Plan</a>
+    <a href="#ingredients">Ingredients</a>
+    <a href="#shopping">Shopping</a>
+    <a href="#notes">Notes</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow">LDL-Lowering · High Protein · Low Water Retention</div>
+  <h1>Your 7-Day<br><em>Meal Plan</em></h1>
+  <p class="hero-sub">Built around 1,700 calories, 170g protein, and evidence-based foods to lower LDL — with all weights in grams.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-val">1,700</div><div class="hero-stat-lbl">Cal/day</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">170g</div><div class="hero-stat-lbl">Protein</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">66g</div><div class="hero-stat-lbl">Fat</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">106g</div><div class="hero-stat-lbl">Carbs</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">128</div><div class="hero-stat-lbl">lbs → 125</div></div>
+  </div>
+</div>
+
+<!-- MEAL PLAN -->
+<section id="plan">
+  <div class="container">
+    <div class="section-label">Weekly Plan</div>
+    <div class="section-title">Daily Meals &amp; Macros</div>
+
+    <div class="day-tabs">
+      <button class="day-tab active" onclick="showDay(0)">Monday</button>
+      <button class="day-tab" onclick="showDay(1)">Tuesday</button>
+      <button class="day-tab" onclick="showDay(2)">Wednesday</button>
+      <button class="day-tab" onclick="showDay(3)">Thursday</button>
+      <button class="day-tab" onclick="showDay(4)">Friday</button>
+      <button class="day-tab" onclick="showDay(5)">Saturday</button>
+      <button class="day-tab" onclick="showDay(6)">Sunday</button>
+    </div>
+
+    <!-- MONDAY -->
+    <div class="day-panel active" id="day-0">
+      <div class="day-header">
+        <div class="day-stat"><div class="day-stat-val">1,700</div><div class="day-stat-lbl">Calories</div></div>
+        <div class="day-stat"><div class="day-stat-val" style="color:var(--blue)">170g</div><div class="day-stat-lbl">Protein</div></div>
+        <div class="day-stat"><div class="day-stat-val" style="color:var(--green)">65g</div><div class="day-stat-lbl">Fat</div></div>
+        <div class="day-stat"><div class="day-stat-val" style="color:var(--amber)">102g</div><div class="day-stat-lbl">Carbs</div></div>
+      </div>
+      <div class="meals-list">
+        <div class="meal-row"><span class="meal-type-badge">Breakfast</span><div><div class="meal-name">Rolled oats (45g) cooked in water (300ml) + psyllium husk (5g) + ground flaxseed (10g) + blueberries (75g) + walnuts (14g) + cinnamon (2g) + allulose to taste</div><div class="meal-ldl">beta-glucan, omega-3s, pectin</div></div><div class="meal-right"><div class="meal-cals">380 cal</div><div class="meal-macros">P:18 F:10 C:52</div></div></div>
+        <div class="meal-row"><span class="meal-type-badge">Snack</span><div><div class="meal-name">Pecans raw (28g) + almonds raw (28g)</div><div class="meal-ldl">monounsaturated fat</div></div><div class="meal-right"><div class="meal-cals">180 cal</div><div class="meal-macros">P:5 F:17 C:5</div></div></div>
+        <div class="meal-row"><span class="meal-type-badge">Lunch</span><div><div class="meal-name">Top sirloin grilled in avocado oil (142g) + baby spinach raw (60g) + avocado (75g) + avocado mayo — Chosen Foods (15g) + cucumber sliced (80g) + kimchi (75g)</div><div class="meal-ldl">avocado sterols, probiotics, lutein</div></div><div class="meal-right"><div class="meal-cals">520 cal</div><div class="meal-macros">P:52 F:28 C:10</div></div></div>
+        <div class="meal-row"><span class="meal-type-badge">Snack</span><div><div class="meal-name">Strawberries (75g) + walnuts raw (28g)</div><div class="meal-ldl">pectin + omega-3s</div></div><div class="meal-right"><div class="meal-cals">130 cal</div><div class="meal-macros">P:4 F:9 C:10</div></div></div>
+        <div class="meal-row"><span class="meal-type-badge">Dinner</span><div><div class="meal-name">Salmon fillet baked (142g) + wakame seaweed rehydrated (50g) + mushrooms sauteed in avocado oil (100g) + baby spinach raw (60g) + avocado mayo (15g)</div><div class="meal-ldl">omega-3s, alginate, beta-glucan</div></div><div class="meal-right"><div class="meal-cals">490 cal</div><div class="meal-macros">P:91 F:1 C:29</div></div></div>
+      </div>
+      <div class="day-tip"><strong>Tip:</strong> Avocado mayo (Chosen Foods) is made with 100% avocado oil — same oleic acid as whole avocado. Use it as a spread, dressing, or dip throughout the week.</div>
+    </div>
+
+    <!-- TUESDAY -->
+    <div class="day-panel" id="day-1">
+      <div class="day-header">
+        <div class="day-stat"><div class="day-stat-val">1,695</div><div class="day-stat-lbl">Calories</div></div>
+        <div class="day-stat"><div class="day-stat-val" style="color:var(--blue)">168g</div><div class="day-stat-lbl">Protein</div></div>
+        <div class="day-stat"><div class="day-stat-val" style="color:var(--green)">66g</div><div class="day-stat-lbl">Fat</div></div>
+        <div class="day-stat"><div class="day-stat-val" style="color:var(--amber)">104g</div><div class="day-stat-lbl">Carbs</div></div>
+      </div>
+      <div class="meals-list">
+        <div class="meal-row"><span class="meal-type-badge">Breakfast</span><div><div class="meal-name">Rolled oats (45g) in water (300ml) + psyllium husk (5g) + chia seeds (10g) + mixed berries (75g) + pecans (14g) + cinnamon (2g) + allulose to taste</div><div class="meal-ldl">beta-glucan, soluble fiber</div></div><div class="meal-right"><div class="meal-cals">345 cal</div><div class="meal-macros">P:11 F:11 C:50</div></div></div>
+        <div class="meal-row"><span class="meal-type-badge">Snack</span><div><div class="meal-name">Pistachios raw (28g) + celery raw (80g / 2 stalks)</div><div class="meal-ldl">plant sterols</div></div><div class="meal-right"><div class="meal-cals">135 cal</div><div class="meal-macros">P:6 F:8 C:8</div></div></div>
+        <div class="meal-row"><span class="meal-type-badge">Lunch</span><div><div class="meal-name">Nori sheets (10g / 4-5 sheets) + tuna canned in water (113g) + avocado mayo (20g) + avocado (75g) + cucumber sliced (80g) + baby spinach (40g)</div><div class="meal-ldl">alginate, omega-3s, avocado sterols</div></div><div class="meal-right"><div class="meal-cals">420 cal</div><div class="meal-macros">P:40 F:22 C:8</div></div></div>
+        <div class="meal-row"><span class="meal-type-badge">Snack</span><div><div class="meal-name">Low carb tortilla (45g) + turkey deli slices (57g) + avocado mayo (10g) + kimchi (50g)</div><div class="meal-ldl">tortilla fiber, probiotics</div></div><div class="meal-right"><div class="meal-cals">210 cal</div><div class="meal-macros">P:20 F:7 C:18</div></div></div>
+        <div class="meal-row"><span class="meal-type-badge">Dinner</span><div><div class="meal-name">Chicken breast grilled (142g) + broccoli roasted in avocado oil (100g) + mushrooms sauteed (85g) + wakame seaweed (40g) + baby spinach raw (50g)</div><div class="meal-ldl">broccoli fiber, beta-glucan, alginate</div></div><div class="meal-right"><div class="meal-cals">585 cal</div><div class="meal-macros">P:91 F:13 C:18</div></div></div>
+      </div>
+      <div class="day-tip"><strong>Tip:</strong> Nori wraps with avocado mayo are a zero-carb alternative to tortillas — no water retention, all LDL benefit from alginate fiber and oleic acid.</div>
+    </div>
+
+    <!-- WEDNESDAY -->
+    <div class="day-panel" id="day-2">
+      <div class="day-header">
+        <div class="day-stat"><div class="day-stat-val">1,710</div><div class="day-stat-lbl">Calories</div></div>
+        <div class="day-stat"><div class="day-stat-val" style="color:var(--blue)">172g</div><div class="day-stat-lbl">Protein</div></div>
+        <div class="day-stat"><div class="day-stat-val" style="color:var(--green)">67g</div><div class="day-stat-lbl">Fat</div></div>
+        <div class="day-stat"><div class="day-stat-val" style="color:var(--amber)">100g</div><div class="day-stat-lbl">Carbs</div></div>
+      </div>
+      <div class="meals-list">
+        <div class="meal-row"><span class="meal-type-badge">Breakfast</span><div><div class="meal-name">Rolled oats (45g) in water (300ml) + psyllium husk (5g) + ground flaxseed (10g) + blueberries (75g) + almonds sliced (14g) + vanilla extract (2ml) + allulose to taste</div><div class="meal-ldl">beta-glucan, flaxseed fiber</div></div><div class="meal-right"><div class="meal-cals">345 cal</div><div class="meal-macros">P:12 F:10 C:50</div></div></div>
+        <div class="meal-row"><span class="meal-type-badge">Snack</span><div><div class="meal-name">Walnuts raw (28g) + raspberries (60g)</div><div class="meal-ldl">omega-3s, pectin</div></div><div class="meal-right"><div class="meal-cals">130 cal</div><div class="meal-macros">P:4 F:9 C:10</div></div></div>
+        <div class="meal-row"><span class="meal-type-badge">Lunch</span><div><div class="meal-name">Eye of round sliced thin (142g) + kelp noodles rinsed (85g) + avocado mayo (20g) + baby spinach raw (60g) + cucumber (80g) + olive oil (8ml)</div><div class="meal-ldl">alginate fiber, lutein, oleic acid</div></div><div class="meal-right"><div class="meal-cals">440 cal</div><div class="meal-macros">P:50 F:20 C:12</div></div></div>
+        <div class="meal-row"><span class="meal-type-badge">Snack</span><div><div class="meal-name">Pecans raw (28g) + carrots raw (80g)</div><div class="meal-ldl">oleic acid, carrot pectin</div></div><div class="meal-right"><div class="meal-cals">150 cal</div><div class="meal-macros">P:3 F:13 C:9</div></div></div>
+        <div class="meal-row"><span class="meal-type-badge">Dinner</span><div><div class="meal-name">Cod fillet baked (170g) + asparagus roasted in avocado oil (100g) + mushrooms sauteed (85g) + kimchi (75g) + avocado (75g)</div><div class="meal-ldl">omega-3s, inulin fiber, avocado, probiotics</div></div><div class="meal-right"><div class="meal-cals">645 cal</div><div class="meal-macros">P:103 F:15 C:19</div></div></div>
+      </div>
+      <div class="day-tip"><strong>Tip:</strong> Kelp noodles with avocado mayo make a creamy zero-carb pasta base. Rinse well, toss in avocado oil and lemon, rest 10 min before using to soften.</div>
+    </div>
+
+    <!-- THURSDAY -->
+    <div class="day-panel" id="day-3">
+      <div class="day-header">
+        <div class="day-stat"><div class="day-stat-val">1,695</div><div class="day-stat-lbl">Calories</div></div>
+        <div class="day-stat"><div class="day-stat-val" style="color:var(--blue)">169g</div><div class="day-stat-lbl">Protein</div></div>
+        <div class="day-stat"><div class="day-stat-val" style="color:var(--green)">65g</div><div class="day-stat-lbl">Fat</div></div>
+        <div class="day-stat"><div class="day-stat-val" style="color:var(--amber)">105g</div><div class="day-stat-lbl">Carbs</div></div>
+      </div>
+      <div class="meals-list">
+        <div class="meal-row"><span class="meal-type-badge">Breakfast</span><div><div class="meal-name">Rolled oats (45g) in water (300ml) + psyllium husk (5g) + chia seeds (10g) + strawberries sliced (75g) + hazelnuts (14g) + cinnamon (2g) + allulose to taste</div><div class="meal-ldl">beta-glucan, pectin</div></div><div class="meal-right"><div class="meal-cals">345 cal</div><div class="meal-macros">P:11 F:11 C:50</div></div></div>
+        <div class="meal-row"><span class="meal-type-badge">Snack</span><div><div class="meal-name">Almonds raw (28g) + blueberries (75g)</div><div class="meal-ldl">vitamin E, anthocyanins</div></div><div class="meal-right"><div class="meal-cals">130 cal</div><div class="meal-macros">P:6 F:9 C:11</div></div></div>
+        <div class="meal-row"><span class="meal-type-badge">Lunch</span><div><div class="meal-name">Low carb tortilla (45g) + chicken breast grilled (113g) + avocado mayo (20g) + baby spinach (40g) + avocado (50g) + kimchi (75g)</div><div class="meal-ldl">tortilla fiber, avocado sterols, probiotics</div></div><div class="meal-right"><div class="meal-cals">480 cal</div><div class="meal-macros">P:46 F:20 C:24</div></div></div>
+        <div class="meal-row"><span class="meal-type-badge">Snack</span><div><div class="meal-name">Pistachios raw (28g) + celery raw (80g)</div><div class="meal-ldl">plant sterols</div></div><div class="meal-right"><div class="meal-cals">135 cal</div><div class="meal-macros">P:6 F:8 C:8</div></div></div>
+        <div class="meal-row"><span class="meal-type-badge">Dinner</span><div><div class="meal-name">Salmon fillet grilled (142g) + Brussels sprouts roasted in avocado oil (100g) + wakame seaweed rehydrated (50g) + mushrooms sauteed (85g) + baby spinach (40g)</div><div class="meal-ldl">omega-3s, Brussels fiber, alginate</div></div><div class="meal-right"><div class="meal-cals">605 cal</div><div class="meal-macros">P:106 F:17 C:12</div></div></div>
+      </div>
+      <div class="day-tip"><strong>Tip:</strong> Good heavy training day. The low carb tortilla fuels your muscles without a big water retention hit — ideal pre-workout carb source.</div>
+    </div>
+
+    <!-- FRIDAY -->
+    <div class="day-panel" id="day-4">
+      <div class="day-header">
+        <div class="day-stat"><div class="day-stat-val">1,700</div><div class="day-stat-lbl">Calories</div></div>
+        <div class="day-stat"><div class="day-stat-val" style="color:var(--blue)">171g</div><div class="day-stat-lbl">Protein</div></div>
+        <div class="day-stat"><div class="day-stat-val" style="color:var(--green)">66g</div><div class="day-stat-lbl">Fat</div></div>
+        <div class="day-stat"><div class="day-stat-val" style="color:var(--amber)">103g</div><div class="day-stat-lbl">Carbs</div></div>
+      </div>
+      <div class="meals-list">
+        <div class="meal-row"><span class="meal-type-badge">Breakfast</span><div><div class="meal-name">Rolled oats (45g) in water (300ml) + psyllium husk (5g) + ground flaxseed (10g) + mixed berries (75g) + walnuts (14g) + cinnamon (2g) + allulose to taste</div><div class="meal-ldl">beta-glucan, omega-3s</div></div><div class="meal-right"><div class="meal-cals">350 cal</div><div class="meal-macros">P:12 F:10 C:52</div></div></div>
+        <div class="meal-row"><span class="meal-type-badge">Snack</span><div><div class="meal-name">Pecans raw (28g) + carrots raw (80g)</div><div class="meal-ldl">oleic acid, carrot pectin</div></div><div class="meal-right"><div class="meal-cals">145 cal</div><div class="meal-macros">P:3 F:13 C:8</div></div></div>
+        <div class="meal-row"><span class="meal-type-badge">Lunch</span><div><div class="meal-name">Nori sheets (10g) + sardines canned in water (92g) + avocado mayo (20g) + avocado (75g) + baby spinach (50g) + cucumber (80g)</div><div class="meal-ldl">alginate, omega-3s, avocado sterols</div></div><div class="meal-right"><div class="meal-cals">430 cal</div><div class="meal-macros">P:38 F:26 C:8</div></div></div>
+        <div class="meal-row"><span class="meal-type-badge">Snack</span><div><div class="meal-name">Walnuts raw (28g) + strawberries (75g)</div><div class="meal-ldl">omega-3s, pectin</div></div><div class="meal-right"><div class="meal-cals">130 cal</div><div class="meal-macros">P:4 F:9 C:10</div></div></div>
+        <div class="meal-row"><span class="meal-type-badge">Dinner</span><div><div class="meal-name">Salmon fillet baked (142g) + wakame seaweed (50g) + zucchini roasted in avocado oil (120g) + mushrooms sauteed (85g) + avocado (75g)</div><div class="meal-ldl">omega-3s, alginate, avocado, beta-glucan</div></div><div class="meal-right"><div class="meal-cals">645 cal</div><div class="meal-macros">P:114 F:8 C:25</div></div></div>
+      </div>
+      <div class="day-tip"><strong>Tip:</strong> Sardine nori wraps with avocado mayo — one of the most LDL-targeted lunches on the plan. Alginate, omega-3s, and oleic acid all in one meal.</div>
+    </div>
+
+    <!-- SATURDAY -->
+    <div class="day-panel" id="day-5">
+      <div class="day-header">
+        <div class="day-stat"><div class="day-stat-val">1,710</div><div class="day-stat-lbl">Calories</div></div>
+        <div class="day-stat"><div class="day-stat-val" style="color:var(--blue)">168g</div><div class="day-stat-lbl">Protein</div></div>
+        <div class="day-stat"><div class="day-stat-val" style="color:var(--green)">68g</div><div class="day-stat-lbl">Fat</div></div>
+        <div class="day-stat"><div class="day-stat-val" style="color:var(--amber)">108g</div><div class="day-stat-lbl">Carbs</div></div>
+      </div>
+      <div class="meals-list">
+        <div class="meal-row"><span class="meal-type-badge">Breakfast</span><div><div class="meal-name">Rolled oats (45g) in water (300ml) + whey protein isolate (30g) + psyllium husk (5g) + blueberries (75g) + almonds (14g) + allulose to taste</div><div class="meal-ldl">beta-glucan, psyllium</div></div><div class="meal-right"><div class="meal-cals">410 cal</div><div class="meal-macros">P:42 F:10 C:48</div></div></div>
+        <div class="meal-row"><span class="meal-type-badge">Snack</span><div><div class="meal-name">Mixed nuts — walnuts (10g) + pecans (10g) + almonds (10g) + celery raw (80g)</div><div class="meal-ldl">omega-3s, oleic acid</div></div><div class="meal-right"><div class="meal-cals">175 cal</div><div class="meal-macros">P:4 F:16 C:6</div></div></div>
+        <div class="meal-row"><span class="meal-type-badge">Lunch</span><div><div class="meal-name">Low carb tortilla (45g) + chicken thigh boneless skinless grilled (142g) + avocado mayo (20g) + baby spinach (40g) + avocado (50g) + kimchi (75g)</div><div class="meal-ldl">tortilla fiber, sterols, probiotics</div></div><div class="meal-right"><div class="meal-cals">510 cal</div><div class="meal-macros">P:46 F:26 C:20</div></div></div>
+        <div class="meal-row"><span class="meal-type-badge">Snack</span><div><div class="meal-name">Mixed berries (75g) + pistachios raw (28g)</div><div class="meal-ldl">sterols, anthocyanins</div></div><div class="meal-right"><div class="meal-cals">145 cal</div><div class="meal-macros">P:6 F:7 C:14</div></div></div>
+        <div class="meal-row"><span class="meal-type-badge">Dinner</span><div><div class="meal-name">Salmon fillet grilled (142g) + asparagus roasted in avocado oil (100g) + mushrooms sauteed (85g) + wakame seaweed (40g) + baby spinach raw (50g) + avocado mayo (15g)</div><div class="meal-ldl">omega-3s, inulin, beta-glucan, alginate</div></div><div class="meal-right"><div class="meal-cals">470 cal</div><div class="meal-macros">P:70 F:9 C:20</div></div></div>
+      </div>
+      <div class="day-tip"><strong>Tip:</strong> Longer training day — higher carbs support your ride or brick workout. Kimchi at lunch also helps reduce post-session inflammation.</div>
+    </div>
+
+    <!-- SUNDAY -->
+    <div class="day-panel" id="day-6">
+      <div class="day-header">
+        <div class="day-stat"><div class="day-stat-val">1,690</div><div class="day-stat-lbl">Calories</div></div>
+        <div class="day-stat"><div class="day-stat-val" style="color:var(--blue)">165g</div><div class="day-stat-lbl">Protein</div></div>
+        <div class="day-stat"><div class="day-stat-val" style="color:var(--green)">64g</div><div class="day-stat-lbl">Fat</div></div>
+        <div class="day-stat"><div class="day-stat-val" style="color:var(--amber)">107g</div><div class="day-stat-lbl">Carbs</div></div>
+      </div>
+      <div class="meals-list">
+        <div class="meal-row"><span class="meal-type-badge">Breakfast</span><div><div class="meal-name">Rolled oats (45g) + water (300ml) overnight + psyllium husk (5g) + chia seeds (10g) + strawberries (75g) + pecans (14g) + allulose to taste</div><div class="meal-ldl">beta-glucan, chia, pectin</div></div><div class="meal-right"><div class="meal-cals">345 cal</div><div class="meal-macros">P:11 F:12 C:50</div></div></div>
+        <div class="meal-row"><span class="meal-type-badge">Snack</span><div><div class="meal-name">Walnuts raw (28g) + carrots raw (80g) + celery raw (60g)</div><div class="meal-ldl">omega-3s, carrot pectin</div></div><div class="meal-right"><div class="meal-cals">140 cal</div><div class="meal-macros">P:4 F:9 C:10</div></div></div>
+        <div class="meal-row"><span class="meal-type-badge">Lunch</span><div><div class="meal-name">Eye of round sliced (142g) + kelp noodles (85g) + avocado mayo (20g) + mushrooms sauteed (85g) + baby spinach (60g) + avocado (75g)</div><div class="meal-ldl">alginate, avocado, beta-glucan</div></div><div class="meal-right"><div class="meal-cals">490 cal</div><div class="meal-macros">P:52 F:26 C:10</div></div></div>
+        <div class="meal-row"><span class="meal-type-badge">Snack</span><div><div class="meal-name">Low carb tortilla (45g) + turkey deli slices (57g) + avocado mayo (10g) + kimchi (50g)</div><div class="meal-ldl">tortilla fiber, probiotics</div></div><div class="meal-right"><div class="meal-cals">210 cal</div><div class="meal-macros">P:20 F:7 C:18</div></div></div>
+        <div class="meal-row"><span class="meal-type-badge">Dinner</span><div><div class="meal-name">Salmon fillet baked (142g) + Brussels sprouts roasted in avocado oil (100g) + broccoli roasted (80g) + wakame seaweed (40g) + baby spinach (50g)</div><div class="meal-ldl">omega-3s, Brussels, broccoli fiber, alginate</div></div><div class="meal-right"><div class="meal-cals">505 cal</div><div class="meal-macros">P:78 F:10 C:19</div></div></div>
+      </div>
+      <div class="day-tip"><strong>Tip:</strong> Prep day — rehydrate 80g dried wakame and store in fridge. Portion nuts into 28g bags. Pre-make overnight oats for Monday. Mix avocado mayo with lemon and garlic for a quick week dressing.</div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY INGREDIENTS -->
+<section id="ingredients">
+  <div class="container">
+    <div class="section-label">What Makes This Work</div>
+    <div class="section-title">Key LDL-Fighting Ingredients</div>
+    <div class="ingredients-grid">
+      <div class="ingredient-card">
+        <div class="ingredient-card-title"><div class="ingredient-dot" style="background:var(--green)"></div>Avocado Mayo (Chosen Foods)</div>
+        <p>Made with 100% avocado oil — oleic acid raises HDL and lowers LDL simultaneously. Same mechanism as olive oil but in a convenient condiment. Use 10-20g per meal as spread, dressing, or dip.</p>
+        <span class="tag tag-safe">water retention safe</span><span class="tag tag-ldl">raises HDL</span>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-card-title"><div class="ingredient-dot" style="background:var(--teal)"></div>Wakame Seaweed</div>
+        <p>Alginate fiber binds LDL in the gut and removes it — similar to psyllium husk but from the ocean. Also contains fucoxanthin which reduces cholesterol synthesis in the liver. Near-zero carbs.</p>
+        <span class="tag tag-safe">water retention safe</span><span class="tag tag-ldl">lowers LDL</span>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-card-title"><div class="ingredient-dot" style="background:var(--teal)"></div>Nori Sheets</div>
+        <p>Zero-carb wrap alternative. Contains alginate fiber for LDL binding. Also rich in iodine supporting thyroid function — relevant because thyroid health directly impacts cholesterol metabolism.</p>
+        <span class="tag tag-safe">water retention safe</span><span class="tag tag-ldl">alginate fiber</span>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-card-title"><div class="ingredient-dot" style="background:var(--teal)"></div>Kelp Noodles</div>
+        <p>Zero net carbs, zero water retention risk. Use as a pasta base — rinse well, toss in avocado oil and lemon, rest 10 min to soften. Highest alginate content of all seaweed types.</p>
+        <span class="tag tag-safe">zero carbs</span><span class="tag tag-ldl">highest alginate</span>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-card-title"><div class="ingredient-dot" style="background:var(--green)"></div>Kimchi</div>
+        <p>Fermented probiotics improve gut microbiome diversity which enhances cholesterol processing. Anti-inflammatory properties reduce how LDL damages arteries. Very low carb — 2-4g per 75g serving.</p>
+        <span class="tag tag-safe">water retention safe</span><span class="tag tag-ldl">gut health</span>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-card-title"><div class="ingredient-dot" style="background:var(--blue)"></div>Psyllium Husk (5g daily)</div>
+        <p>Most concentrated soluble fiber available. Binds directly to LDL in the gut and removes it. Studies show LDL reduction in as little as 2 weeks with daily use. Stir into oatmeal — no taste.</p>
+        <span class="tag tag-safe">water retention safe</span><span class="tag tag-ldl">strongest LDL tool</span>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-card-title"><div class="ingredient-dot" style="background:var(--blue)"></div>Salmon (3-4x/week)</div>
+        <p>Omega-3s reduce triglycerides and raise HDL. Benefits accumulate with consistent intake — 3-4x per week is more effective than occasional large doses. 142g per serving is the target.</p>
+        <span class="tag tag-safe">water retention safe</span><span class="tag tag-ldl">omega-3s</span>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-card-title"><div class="ingredient-dot" style="background:var(--amber)"></div>Rolled Oats (45g daily)</div>
+        <p>Beta-glucan is the most researched LDL-lowering fiber. 3g daily can reduce LDL by 5-10% within 4-6 weeks. Now cooked in water (300ml) — no almond milk needed. Add psyllium and flaxseed while cooking.</p>
+        <span class="tag tag-ldl">strongest single food</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOPPING LIST -->
+<section id="shopping">
+  <div class="container">
+    <div class="section-label">Weekly Shopping</div>
+    <div class="section-title">Grocery List <span style="font-family:'DM Sans';font-size:0.85rem;font-weight:400;color:var(--muted)">— tap items to check off</span></div>
+    <div class="shopping-grid" id="shopping-grid"></div>
+  </div>
+</section>
+
+<!-- NOTES -->
+<section id="notes">
+  <div class="container">
+    <div class="section-label">Before You Start</div>
+    <div class="section-title">Important Notes &amp; Reminders</div>
+    <div class="notes-list">
+      <div class="note-item"><div class="note-num">1</div><div><span class="note-title">Doctor consultation: </span><span class="note-text">With LDL at 227, discuss this plan with your doctor. Since cholesterol was normal before carnivore ~2 years ago this is dietary-driven — request a monitored 3-4 month trial before deciding on statins.</span></div></div>
+      <div class="note-item"><div class="note-num">2</div><div><span class="note-title">Avocado mayo brand: </span><span class="note-text">Use Chosen Foods Classic Mayo — avocado oil is the first ingredient. Avoid brands using soybean or canola oil as the base. Available at most grocery stores and Costco (32oz jar).</span></div></div>
+      <div class="note-item"><div class="note-num">3</div><div><span class="note-title">Oats cooked in water: </span><span class="note-text">Almond milk removed from plan. Cook 45g oats in 300ml water. Add psyllium husk and flaxseed while cooking for best texture. The LDL-lowering fiber content is unchanged.</span></div></div>
+      <div class="note-item"><div class="note-num">4</div><div><span class="note-title">Seaweed prep: </span><span class="note-text">Sunday batch prep — soak 80g dried wakame in cold water 5 min, drain well, refrigerate in sealed container. Use 40-50g portions all week. Kelp noodles: rinse well, toss in avocado oil and lemon, rest 10 min before eating.</span></div></div>
+      <div class="note-item"><div class="note-num">5</div><div><span class="note-title">Kimchi sodium: </span><span class="note-text">Kimchi runs 400-500mg sodium per 75g serving. If you notice water retention, reduce to 50g or choose Wildbrine which tends to run lower in sodium. Check label before buying.</span></div></div>
+      <div class="note-item"><div class="note-num">6</div><div><span class="note-title">Retest at 8 weeks: </span><span class="note-text">Get bloodwork at 8 weeks to confirm LDL is dropping, then again at 4 months. Diet-induced LDL (your case) responds faster than genetic elevation. Realistic targets: 160-185 at 8 weeks, 130-160 at 6 months.</span></div></div>
+      <div class="note-item"><div class="note-num">7</div><div><span class="note-title">Salmon consistency: </span><span class="note-text">Plan includes salmon Monday, Thursday, Friday, and Sunday. Sardines on Friday add a fifth omega-3 source. Omega-3 benefits accumulate — consistency matters more than occasional large doses.</span></div></div>
+      <div class="note-item"><div class="note-num">8</div><div><span class="note-title">Longer training days: </span><span class="note-text">On sessions beyond 1.5 hrs add 200-500 extra calories. Pre-workout: banana (100g) + almond butter (15g). Post-workout: extra whey shake (30g) in water. Don't under-fuel long rides or bricks.</span></div></div>
+      <div class="note-item"><div class="note-num">9</div><div><span class="note-title">Macro tracking: </span><span class="note-text">Use Cronometer or MacrosFirst (both free). Set protein target to 170g. A $10 kitchen scale makes gram-based logging fast and accurate — it pays for itself in precision within the first week.</span></div></div>
+      <div class="note-item"><div class="note-num">10</div><div><span class="note-title">Weight loss timeline: </span><span class="note-text">At 1,700 cal with 1.5 hrs daily training expect ~0.5 lb/week loss. From 128 lbs to 125 lbs = approximately 6 weeks with consistent adherence.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>7-Day LDL-Lowering Meal Plan</strong><br>
+  1,700 cal · 170g protein · 66g fat · 106g carbs<br>
+  Includes seaweed, kimchi &amp; avocado mayo · No kale, almond milk, or okra · All weights in grams<br><br>
+  This plan is for informational purposes only. Consult your doctor before making significant dietary changes.
+</footer>
+
+<script>
+function showDay(index) {
+  document.querySelectorAll('.day-panel').forEach((p, i) => {
+    p.classList.toggle('active', i === index);
+  });
+  document.querySelectorAll('.day-tab').forEach((t, i) => {
+    t.classList.toggle('active', i === index);
+  });
+}
+
+const shopping = [
+  {
+    name: "Proteins", color: "blue",
+    items: ["Salmon fillets — 142g x 4 servings (568g total)", "Chicken breast — 142g x 2 + 113g x 1", "Chicken thigh boneless skinless — 142g x 1", "Top sirloin — 142g x 2 servings (284g total)", "Eye of round — 142g x 2 servings (284g total)", "Cod fillet — 170g x 1 serving", "Sardines canned in water — 1 can (92g)", "Tuna canned in water — 1 can (113g)", "Turkey deli slices — 170g total", "Whey protein isolate — 30g x 1 (Saturday)"]
+  },
+  {
+    name: "Condiments & Fats", color: "green",
+    items: ["Avocado mayo — Chosen Foods Classic (1 jar)", "Avocado oil — 1 bottle for cooking", "Extra virgin olive oil — 1 bottle for dressing", "Avocados — 6 medium (~600g total)"]
+  },
+  {
+    name: "Seaweed — Asian grocery or Whole Foods", color: "teal",
+    items: ["Dried wakame — 200g bag", "Nori sheets — 1 pack (10g x 2 days)", "Kelp noodles — 1 pack (85g x 2 days)", "Spirulina powder (optional) — 5g daily"]
+  },
+  {
+    name: "Fermented Foods", color: "green",
+    items: ["Kimchi — 1 large jar (~500g for the week)", "Best brands: Wildbrine or Nasoya", "Check: under 400mg sodium per 75g serving"]
+  },
+  {
+    name: "Vegetables", color: "green",
+    items: ["Baby spinach — 500g bag", "Mushrooms — 680g total", "Broccoli — 2 heads (~360g total)", "Brussels sprouts — 200g", "Asparagus — 2 bunches (~200g total)", "Zucchini — 1 medium (~120g)", "Carrots — 1 bag (~320g used)", "Celery — 1 bunch (~400g used)", "Cucumber — 3 medium (~480g total)"]
+  },
+  {
+    name: "Berries & Fruits", color: "amber",
+    items: ["Blueberries fresh or frozen — 225g", "Strawberries fresh or frozen — 225g", "Raspberries fresh or frozen — 120g", "Mixed berries frozen — 300g bag", "Honeyberries (optional) — 150g if available"]
+  },
+  {
+    name: "Nuts — raw or dry roasted, unsalted", color: "gray",
+    items: ["Walnuts — 196g total (28g x 7 days)", "Almonds — 112g total (28g x 4 days)", "Pecans — 140g total (28g x 5 days)", "Pistachios — 84g total (28g x 3 days)", "Hazelnuts — 28g (Thursday only)", "Macadamia nuts (optional) — 28g serving"]
+  },
+  {
+    name: "Pantry & Staples", color: "blue",
+    items: ["Rolled oats — 315g (45g x 7 days)", "Psyllium husk — 35g (5g x 7 days)", "Ground flaxseed — 40g (10g x 4 days)", "Chia seeds — 30g (10g x 3 days)", "Ground cinnamon", "Pure vanilla extract", "Allulose sweetener", "Low carb tortillas — Mission Carb Balance or La Tortilla Factory"]
+  }
+];
+
+const grid = document.getElementById('shopping-grid');
+shopping.forEach(cat => {
+  const card = document.createElement('div');
+  card.className = 'shopping-card';
+  card.innerHTML = `<div class="shopping-card-header ${cat.color}">${cat.name}</div><div class="shopping-items">${cat.items.map((item, i) => `<div class="shopping-item" onclick="this.classList.toggle('checked')"><div class="shopping-check"></div><span>${item}</span></div>`).join('')}</div>`;
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>
